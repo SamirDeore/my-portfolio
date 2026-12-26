@@ -5,10 +5,11 @@ export default defineConfig({
   plugins: [react()],
   build: {
     target: 'es2020',
+    sourcemap: false,
     rollupOptions: {
       output: {
         manualChunks: {
-          three: ['three', '@react-three/fiber', '@react-three/drei'],
+          three: ['three', '@react-three/fiber'],
           motion: ['motion', 'gsap', '@gsap/react', 'lenis'],
         },
       },

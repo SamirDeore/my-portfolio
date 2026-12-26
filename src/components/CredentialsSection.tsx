@@ -1,14 +1,47 @@
-import React from 'react';
+import React, { useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGSAP } from '@gsap/react';
 import { Award, ExternalLink } from 'lucide-react';
 import { CertificateAsset, EDUCATION, PUBLICATIONS } from '../data/portfolio';
+import { usePrefersReducedMotion } from '../lib/hooks';
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 interface CredentialsSectionProps {
   onOpenCertificate: (id: CertificateAsset['id']) => void;
 }
 
 export const CredentialsSection: React.FC<CredentialsSectionProps> = ({ onOpenCertificate }) => {
+  const sectionRef = useRef<HTMLElement>(null);
+  const timelineWrapRef = useRef<HTMLDivElement>(null);
+  const timelineLineRef = useRef<HTMLDivElement>(null);
+  const reduced = usePrefersReducedMotion();
+
+  useGSAP(
+    () => {
+      if (reduced || !timelineWrapRef.current || !timelineLineRef.current) return;
+
+      gsap.fromTo(
+        timelineLineRef.current,
+        { scaleY: 0 },
+        {
+          scaleY: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: timelineWrapRef.current,
+            start: 'top 82%',
+            end: 'bottom 68%',
+            scrub: 0.45,
+          },
+        }
+      );
+    },
+    { scope: sectionRef, dependencies: [reduced] }
+  );
+
   return (
-    <section id="credentials" className="relative py-20 sm:py-24">
+    <section id="credentials" ref={sectionRef} className="relative py-20 sm:py-24">
       <div className="mx-auto w-full max-w-[1160px] px-5 sm:px-6">
         <div className="mb-11 max-w-[680px]">
           <span className="mb-3 inline-flex items-center gap-2 font-mono text-[0.74rem] font-medium uppercase tracking-[0.1em] text-accent">
@@ -23,13 +56,22 @@ export const CredentialsSection: React.FC<CredentialsSectionProps> = ({ onOpenCe
           </p>
         </div>
 
-        {/* Education Timeline Card (newest first: B.Tech then Diploma) */}
+        {/* Education Timeline Card (newest first: B.Tech then Diploma, scroll-drawn line) */}
         <article className="glass-panel reveal-card mb-5 rounded-2xl p-6 sm:p-8">
           <h3 className="mb-6 font-mono text-[0.74rem] font-semibold uppercase tracking-[0.08em] text-accent">
             Education
           </h3>
-          <div className="relative pl-7 sm:pl-8">
-            <div aria-hidden="true" className="absolute bottom-2 left-[6px] top-2 w-[2px] rounded-full bg-line-strong" />
+          <div ref={timelineWrapRef} className="relative pl-7 sm:pl-8">
+            <div
+              aria-hidden="true"
+              className="absolute bottom-2 left-[6px] top-2 w-[2px] rounded-full bg-line-strong"
+            />
+            <div
+              ref={timelineLineRef}
+              aria-hidden="true"
+              className="absolute bottom-2 left-[6px] top-2 w-[2px] origin-top rounded-full bg-accent"
+              style={reduced ? { transform: 'scaleY(1)' } : undefined}
+            />
             <div className="flex flex-col gap-7">
               {EDUCATION.map((edu, idx) => (
                 <div key={edu.degree} className="relative">

@@ -152,6 +152,7 @@ export const EDUCATION: EducationEntry[] = [
     degree: 'Diploma in Computer Engineering',
     institution: 'Vidyalankar Polytechnic',
     period: '2019 – 2022',
+    location: 'Mumbai, India',
   },
 ];
 
