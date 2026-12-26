@@ -56,7 +56,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({ certificate,
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={reduced ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.98 }}
             transition={{ duration: reduced ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className="flex max-h-[92vh] w-full max-w-[860px] flex-col overflow-hidden rounded-2xl border border-line-strong shadow-[var(--shadow-modal)]"
+            className="modal-max-h flex w-full max-w-[860px] flex-col overflow-hidden rounded-2xl border border-line-strong shadow-[var(--shadow-modal)]"
             style={{ backgroundColor: 'var(--surface-strong)' }}
           >
             <div className="flex items-start justify-between gap-4 border-b border-line px-5 py-4 sm:px-6">

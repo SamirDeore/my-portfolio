@@ -374,3 +374,17 @@ html.lenis body {
   left: 16px;
   top: 16px;
 }
+
+/* ---------- Mobile Safari / iPhone Safe-Area & Dynamic Viewport ---------- */
+.modal-max-h {
+  max-height: 92vh;
+  max-height: 92dvh;
+}
+
+.safe-pb-footer {
+  padding-bottom: max(1.75rem, calc(env(safe-area-inset-bottom) + 0.75rem));
+}
+
+.safe-bottom-toast {
+  bottom: max(1.5rem, calc(env(safe-area-inset-bottom) + 0.75rem));
+}

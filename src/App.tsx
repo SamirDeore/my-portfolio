@@ -233,7 +233,7 @@ export function App() {
             exit={{ opacity: 0, y: 12 }}
             role="status"
             aria-live="polite"
-            className="fixed bottom-6 left-1/2 z-[140] inline-flex -translate-x-1/2 items-center gap-2 rounded-full border border-accent-border px-4 py-2 font-mono text-xs font-medium text-accent shadow-lg"
+            className="safe-bottom-toast fixed left-1/2 z-[140] inline-flex -translate-x-1/2 items-center gap-2 rounded-full border border-accent-border px-4 py-2 font-mono text-xs font-medium text-accent shadow-lg"
             style={{
               backgroundColor: 'var(--surface-strong)',
               backdropFilter: 'blur(16px)',

@@ -166,7 +166,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onNavigate }) =>
         </div>
       </section>
 
-      <footer className="relative z-10 border-t border-line py-7 text-[0.83rem] text-fg-muted">
+      <footer className="safe-pb-footer relative z-10 border-t border-line pt-7 text-[0.83rem] text-fg-muted">
         <div className="mx-auto flex w-full max-w-[1160px] flex-wrap items-center justify-between gap-3 px-5 sm:px-6">
           <span>&copy; 2026 {PROFILE.name}</span>
           <div className="flex items-center gap-5">
