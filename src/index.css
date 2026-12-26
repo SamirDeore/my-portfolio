@@ -1,0 +1,376 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   Dark Mode Design System — Obsidian Graphite & Burnished Amber
+   Cross-browser consistent across Chrome, Brave, Firefox, Edge, and Safari.
+   ========================================================================== */
+
+:root,
+[data-theme='dark'] {
+  --nav-height: 68px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --bg: #0c0d10;
+  --surface: rgba(20, 21, 26, 0.84);
+  --surface-strong: rgba(24, 25, 31, 0.96);
+  --surface-subtle: rgba(31, 33, 40, 0.84);
+  --nav-bg: rgba(12, 13, 16, 0.88);
+  --scrim: rgba(12, 13, 16, 0.44);
+
+  --fg: #f2f1ed;
+  --fg-secondary: #bbb8b0;
+  --fg-muted: #8c8981;
+
+  --line: rgba(242, 241, 237, 0.10);
+  --line-strong: rgba(242, 241, 237, 0.19);
+
+  /* Single Accent: Burnished Amber / Gold */
+  --accent: #e0a458;
+  --accent-hover: #ecba78;
+  --accent-soft: rgba(224, 164, 88, 0.12);
+  --accent-border: rgba(224, 164, 88, 0.34);
+  --accent-glow: rgba(224, 164, 88, 0.16);
+  --accent-on: #151008;
+
+  /* Accessible semantic status tones */
+  --ok-text: #86efac;
+  --ok-bg: rgba(34, 197, 94, 0.13);
+  --ok-border: rgba(74, 222, 128, 0.34);
+
+  --warn-text: #fcd34d;
+  --warn-bg: rgba(245, 158, 11, 0.13);
+  --warn-border: rgba(251, 191, 36, 0.34);
+
+  --crit-text: #fca5a5;
+  --crit-bg: rgba(239, 68, 68, 0.13);
+  --crit-border: rgba(248, 113, 113, 0.36);
+
+  --shadow-card: 0 16px 40px -22px rgba(0, 0, 0, 0.74), 0 1px 0 rgba(255, 255, 255, 0.035) inset;
+  --shadow-modal: 0 32px 90px -24px rgba(0, 0, 0, 0.88);
+
+  color-scheme: dark;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    overflow-x: clip;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg);
+    color: var(--fg);
+    overflow-x: clip;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+  }
+
+  button,
+  [role='button'],
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button {
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  /* High-contrast text selection everywhere */
+  ::selection {
+    background-color: rgba(224, 164, 88, 0.32);
+    color: #fffaf0;
+  }
+
+  ::-moz-selection {
+    background-color: rgba(224, 164, 88, 0.32);
+    color: #fffaf0;
+  }
+
+  /* Invert selection inside solid amber accent buttons so text NEVER vanishes */
+  .bg-accent::selection,
+  .bg-accent *::selection {
+    background-color: #151008;
+    color: #f6d49b;
+  }
+
+  .bg-accent::-moz-selection,
+  .bg-accent *::-moz-selection {
+    background-color: #151008;
+    color: #f6d49b;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+/* ---------- Lenis Smooth Scroll ---------- */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ---------- Cross-browser Surface Primitives ---------- */
+.glass-panel {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-card);
+}
+
+.glass-panel-featured {
+  background-color: var(--surface);
+  background-image: radial-gradient(ellipse 68% 72% at 100% 0%, var(--accent-glow), transparent 64%);
+  border: 1px solid var(--accent-border);
+  box-shadow: var(--shadow-card);
+}
+
+@supports ((backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px))) {
+  .glass-panel,
+  .glass-panel-featured {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+}
+
+.reading-scrim {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(ellipse 56% 68% at 50% 45%, var(--scrim) 0%, transparent 78%);
+}
+
+/* ---------- Status Pills ---------- */
+.pill-completed {
+  color: var(--ok-text);
+  background-color: var(--ok-bg);
+  border: 1px solid var(--ok-border);
+}
+
+.pill-preparing {
+  color: var(--warn-text);
+  background-color: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+}
+
+.pill-pending {
+  color: var(--crit-text);
+  background-color: var(--crit-bg);
+  border: 1px solid var(--crit-border);
+}
+
+/* ---------- Dynamically Drifting Ambient Fragments ---------- */
+@keyframes driftA {
+  0% {
+    transform: translate3d(-18px, 18px, 0);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(26px, -36px, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes driftB {
+  0% {
+    transform: translate3d(22px, 24px, 0);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-24px, -32px, 0);
+    opacity: 0;
+  }
+}
+
+.ambient-drift-a {
+  animation: driftA var(--frag-dur, 24s) ease-in-out var(--frag-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.ambient-drift-b {
+  animation: driftB var(--frag-dur, 26s) ease-in-out var(--frag-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-drift-a,
+  .ambient-drift-b {
+    animation: none;
+    opacity: 0.7 !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- cmdk Command Palette ---------- */
+[cmdk-root] {
+  width: 100%;
+  max-width: 560px;
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: var(--surface-strong);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-modal);
+}
+
+@supports ((backdrop-filter: blur(16px)) or (-webkit-backdrop-filter: blur(16px))) {
+  [cmdk-root] {
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+}
+
+[cmdk-input] {
+  width: 100%;
+  padding: 16px 18px 16px 46px;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.88rem;
+  color: var(--fg);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  outline: none;
+}
+
+[cmdk-input]::placeholder {
+  color: var(--fg-muted);
+}
+
+[cmdk-list] {
+  max-height: 360px;
+  overflow-y: auto;
+  padding: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+[cmdk-empty] {
+  padding: 28px 16px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--fg-muted);
+}
+
+[cmdk-group-heading] {
+  padding: 8px 12px 6px;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+[cmdk-item] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  color: var(--fg-secondary);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+[cmdk-item][data-selected='true'] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+[cmdk-separator] {
+  height: 1px;
+  margin: 6px 8px;
+  background: var(--line);
+}
+
+/* ---------- WebKit Scrollbars ---------- */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-border);
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  z-index: 300;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--accent-on);
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.skip-link:focus {
+  left: 16px;
+  top: 16px;
+}

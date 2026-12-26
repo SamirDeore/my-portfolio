@@ -1,0 +1,32 @@
+# Dependencies and build output
+node_modules/
+dist/
+dist-ssr/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Local source archives and raw documents (not for GitHub)
+/Certificate_Images/
+/Critical_suspicious_Bot/
+/EJPT/
+/Fake_News_detection/
+/SIEM Project/
+/Resume_latex_File.txt
+/Samiran_Resume.pdf
+/SD_Image.png
