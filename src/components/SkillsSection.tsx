@@ -3,41 +3,27 @@ import { SKILL_GROUPS } from '../data/portfolio';
 
 export const SkillsSection: React.FC = () => {
   return (
-    <section id="skills" className="relative py-20 sm:py-24">
-      <div className="mx-auto w-full max-w-[1160px] px-5 sm:px-6">
-        <div className="mb-11 max-w-[680px]">
-          <span className="mb-3 inline-flex items-center gap-2 font-mono text-[0.74rem] font-medium uppercase tracking-[0.1em] text-accent">
-            <span className="h-[1px] w-5 bg-accent" aria-hidden="true" />
-            04 / Technical Skills
-          </span>
-          <h2 className="split-heading mb-3 text-[clamp(1.75rem,3vw,2.35rem)] font-bold leading-[1.15] tracking-[-0.028em] text-fg">
-            Capabilities &amp; Tooling
+    <section id="skills" className="relative py-16 sm:py-24">
+      <div className="mx-auto w-full max-w-[1060px] px-5 sm:px-8">
+        <div className="mb-12 max-w-[640px]">
+          <h2 className="split-heading mb-2.5 text-[clamp(1.65rem,2.6vw,2.1rem)] font-bold tracking-[-0.025em] text-fg">
+            Technical Skills
           </h2>
-          <p className="text-[0.99rem] leading-relaxed text-fg-secondary">
-            Core offensive, defensive, protocol-level, and engineering skills applied across penetration testing and vulnerability research.
+          <p className="text-[0.96rem] leading-relaxed text-fg-muted">
+            Core offensive, defensive, protocol-level, and engineering capabilities.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-y-0 divide-y divide-line border-t border-b border-line">
           {SKILL_GROUPS.map((group) => (
             <div
               key={group.category}
-              className="glass-panel reveal-card rounded-2xl p-6 transition-colors hover:border-line-strong"
+              className="reveal-card grid grid-cols-1 gap-3 py-6 md:grid-cols-[240px_1fr] md:gap-10"
             >
-              <h3 className="mb-4 flex items-center gap-2.5 text-[0.98rem] font-semibold text-fg">
-                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
-                {group.category}
-              </h3>
-              <div className="flex flex-wrap gap-1.5">
-                {group.items.map((item) => (
-                  <span
-                    key={item}
-                    className="rounded-md border border-line bg-surface-subtle px-2.5 py-1 text-[0.79rem] text-fg-secondary transition-colors hover:border-accent-border hover:text-accent"
-                  >
-                    {item}
-                  </span>
-                ))}
-              </div>
+              <h3 className="text-[0.94rem] font-semibold text-fg">{group.category}</h3>
+              <p className="text-[0.92rem] leading-[1.75] text-fg-secondary">
+                {group.items.join('  ·  ')}
+              </p>
             </div>
           ))}
         </div>

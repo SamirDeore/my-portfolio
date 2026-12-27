@@ -165,16 +165,6 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                     </span>
                     <span className="font-mono text-[10px] opacity-60">CERT</span>
                   </Command.Item>
-                  <Command.Item
-                    value="jetir certificate fake news"
-                    onSelect={() => run(() => onOpenCertificate('jetir'))}
-                  >
-                    <span className="inline-flex items-center gap-2.5">
-                      <Award className="h-4 w-4" />
-                      View JETIR Certificate
-                    </span>
-                    <span className="font-mono text-[10px] opacity-60">CERT</span>
-                  </Command.Item>
                 </Command.Group>
               </Command.List>
             </Command>

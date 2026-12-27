@@ -2,8 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { motion, useMotionValue, useSpring } from 'motion/react';
 import { useHasFinePointer, usePrefersReducedMotion } from '../lib/hooks';
 
-/* Subtle orange/amber cursor shine following the pointer across the entire page.
-   Mirrors the hover glow from the project cards without competing with text. */
+/* Quiet, spring-damped amber cursor glow across the whole page on desktop. */
 export const CursorGlow: React.FC = () => {
   const finePointer = useHasFinePointer();
   const reduced = usePrefersReducedMotion();
@@ -11,8 +10,8 @@ export const CursorGlow: React.FC = () => {
 
   const rawX = useMotionValue(-400);
   const rawY = useMotionValue(-400);
-  const x = useSpring(rawX, { stiffness: 180, damping: 28, mass: 0.4 });
-  const y = useSpring(rawY, { stiffness: 180, damping: 28, mass: 0.4 });
+  const x = useSpring(rawX, { stiffness: 170, damping: 28, mass: 0.4 });
+  const y = useSpring(rawY, { stiffness: 170, damping: 28, mass: 0.4 });
 
   useEffect(() => {
     if (!finePointer || reduced) return;
@@ -39,7 +38,7 @@ export const CursorGlow: React.FC = () => {
   return (
     <motion.div
       aria-hidden="true"
-      className="fixed left-0 top-0 z-[5] h-[540px] w-[540px] pointer-events-none rounded-full transition-opacity duration-300"
+      className="fixed left-0 top-0 z-[5] h-[520px] w-[520px] pointer-events-none rounded-full transition-opacity duration-300"
       style={{
         x,
         y,
@@ -47,7 +46,7 @@ export const CursorGlow: React.FC = () => {
         translateY: '-50%',
         opacity: visible ? 1 : 0,
         background:
-          'radial-gradient(circle, rgba(224, 164, 88, 0.14) 0%, rgba(224, 164, 88, 0.06) 36%, transparent 68%)',
+          'radial-gradient(circle, rgba(223, 165, 93, 0.095) 0%, rgba(223, 165, 93, 0.035) 38%, transparent 68%)',
         willChange: 'transform, opacity',
       }}
     />

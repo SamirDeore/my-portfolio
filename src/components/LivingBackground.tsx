@@ -187,18 +187,18 @@ const NetworkScene: React.FC<{
   return (
     <group ref={groupRef}>
       <lineSegments geometry={edgeGeometry}>
-        <lineBasicMaterial color="#cf954b" transparent opacity={0.15} depthWrite={false} />
+        <lineBasicMaterial color="#cf954b" transparent opacity={0.10} depthWrite={false} />
       </lineSegments>
 
       <instancedMesh key={`nodes-${nodes.length}`} ref={nodeMeshRef} args={[undefined, undefined, nodes.length]}>
         <sphereGeometry args={[1, 10, 10]} />
-        <meshBasicMaterial color="#e0a458" transparent opacity={0.58} depthWrite={false} />
+        <meshBasicMaterial color="#dfa55d" transparent opacity={0.34} depthWrite={false} />
       </instancedMesh>
 
       {packets.length > 0 && (
         <instancedMesh key={`packets-${packets.length}`} ref={packetMeshRef} args={[undefined, undefined, packets.length]}>
           <sphereGeometry args={[1, 10, 10]} />
-          <meshBasicMaterial color="#f8dca6" transparent opacity={0.90} depthWrite={false} />
+          <meshBasicMaterial color="#f2cf96" transparent opacity={0.62} depthWrite={false} />
         </instancedMesh>
       )}
     </group>
@@ -325,7 +325,7 @@ export const LivingBackground: React.FC = () => {
               {
                 left: frag.x,
                 top: frag.y,
-                color: 'rgba(224, 164, 88, 0.25)',
+                color: 'rgba(223, 165, 93, 0.14)',
                 '--frag-dur': frag.dur,
                 '--frag-delay': frag.delay,
               } as React.CSSProperties

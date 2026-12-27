@@ -1,5 +1,5 @@
 export interface CertificateAsset {
-  id: 'ejpt' | 'springer' | 'jetir';
+  id: 'ejpt' | 'springer';
   src: string;
   pdfSrc?: string;
   title: string;
@@ -175,10 +175,10 @@ export const CVE_DISCLOSURES: CveDisclosureEntry[] = [
 ];
 
 export const HERO_METRICS: Array<{ value: string; label: string; badge?: string; isDynamicExp?: boolean }> = [
-  { value: '', label: 'Web, API & network penetration testing experience', isDynamicExp: true },
-  { value: '5', label: 'High-to-Critical vulnerability reports submitted for CVE review', badge: 'Pending' },
-  { value: 'eJPT', label: 'eLearnSecurity Junior Penetration Tester, INE Security' },
-  { value: '2', label: 'Peer-reviewed publications (Springer Nature & JETIR)' },
+  { value: '', label: 'Web, API & network penetration testing', isDynamicExp: true },
+  { value: '5', label: 'High-to-Critical CVE reports under review', badge: 'Pending' },
+  { value: 'eJPT', label: 'INE Security certified penetration tester' },
+  { value: '1', label: 'Springer Nature peer-reviewed publication' },
 ];
 
 export const CERTIFICATES: Record<CertificateAsset['id'], CertificateAsset> = {
@@ -196,13 +196,6 @@ export const CERTIFICATES: Record<CertificateAsset['id'], CertificateAsset> = {
     title: 'Springer Nature: ICT4SD 2025 Certificate',
     subtitle: '10th International Conference on ICT for Sustainable Development · Goa, India · 17–19 July 2025',
     alt: 'ICT4SD 2025 certificate issued with Springer Nature naming Samiran Deore as co-author',
-  },
-  jetir: {
-    id: 'jetir',
-    src: '/assets/certificates/jetir-certificate.jpg',
-    title: 'JETIR: Certificate of Publication',
-    subtitle: 'ISSN 2349-5162 · Volume 11, Issue 6 · June 2024 · Paper ID: JETIR2406227',
-    alt: 'JETIR Certificate of Publication awarded to Samiran Deore for Fake News Detection System',
   },
 };
 
@@ -269,7 +262,7 @@ export const TITANIUM_INTERNSHIP = {
 export const PROJECTS: ProjectEntry[] = [
   {
     id: 'stegoscan',
-    index: '01 / 04',
+    index: '01 / 03',
     featured: true,
     badges: [
       { label: 'Featured · Most Recent', accent: true },
@@ -345,7 +338,7 @@ export const PROJECTS: ProjectEntry[] = [
   },
   {
     id: 'bot-detection',
-    index: '02 / 04',
+    index: '02 / 03',
     badges: [
       { label: 'Published in Springer Nature', accent: true },
       { label: 'ICT4SD 2025' },
@@ -387,49 +380,8 @@ export const PROJECTS: ProjectEntry[] = [
     ],
   },
   {
-    id: 'fake-news',
-    index: '03 / 04',
-    badges: [
-      { label: 'Published in JETIR', accent: true },
-      { label: 'June 2024' },
-    ],
-    title: 'Fake News Detection System',
-    summary:
-      'Developed a machine learning pipeline using TF-IDF and Logistic Regression to classify fake and real news across 10,000+ preprocessed records, applying NLP and cybersecurity principles to flag misinformation in digital media and web sources.',
-    metrics: [
-      { value: '85%', label: 'Classification accuracy' },
-      { value: '10,000+', label: 'News records preprocessed' },
-      { value: '+12%', label: 'F1-score vs baselines' },
-    ],
-    tags: ['Python', 'TF-IDF', 'Logistic Regression', 'NLP', 'Scikit-learn', 'Feature Engineering'],
-    paperUrl: 'https://www.jetir.org/view?paper=JETIR2406227',
-    paperLabel: 'Read JETIR Paper',
-    certificateId: 'jetir',
-    expandClosedLabel: 'View Details',
-    expandOpenLabel: 'Hide Details',
-    highlights: [
-      { prefix: 'Developed a machine learning pipeline using TF-IDF and Logistic Regression to classify fake and real news with ', strong: '85% accuracy', suffix: '.' },
-      { prefix: 'Preprocessed ', strong: '10,000+ news records', suffix: ' using tokenization, stopword removal, and vectorization.' },
-      { prefix: 'Applied NLP and cybersecurity principles to flag misinformation in digital media and web sources.' },
-      { prefix: 'Benchmarked against baseline classifiers, achieving a ', strong: '12% improvement in F1-score', suffix: ' on real-world datasets.' },
-    ],
-    notes: [
-      {
-        label: 'Pipeline Methodology',
-        body: 'Raw articles undergo cleaning, lowercasing, tokenization, stopword/punctuation removal, and stemming/lemmatization before TF-IDF and linguistic feature extraction. A supervised Logistic Regression classifier is tuned with cross-validation and hyperparameter optimization to deliver binary labels and probability scores, evaluated on accuracy, precision, recall, and F1-score.',
-      },
-    ],
-    metaTitle: 'Publication Details',
-    meta: [
-      { key: 'Paper Title', value: 'Fake News Detection System Using Logistic Regression, NLP & Feature Engineering' },
-      { key: 'Journal', value: 'JETIR (ISSN: 2349-5162) · Vol. 11, Issue 6' },
-      { key: 'Publication Date', value: '10 June 2024' },
-      { key: 'Paper / Registration ID', value: 'JETIR2406227 · Reg. ID 539034' },
-    ],
-  },
-  {
     id: 'azure-siem',
-    index: '04 / 04',
+    index: '03 / 03',
     badges: [{ label: 'Cloud Security · SOC' }],
     title: 'SIEM Implementation using Azure Cloud',
     summary:
@@ -514,12 +466,6 @@ export const PUBLICATIONS = [
     meta: 'Springer Nature · 10th International Conference on ICT for Sustainable Development (ICT4SD 2025) · 17–19 July 2025',
     paperUrl: 'https://link.springer.com/chapter/10.1007/978-3-032-06700-5_49',
     certificateId: 'springer' as const,
-  },
-  {
-    title: 'Fake News Detection System',
-    meta: 'Journal of Emerging Technologies and Innovative Research (JETIR) · ISSN 2349-5162 · Vol. 11, Issue 6 · June 2024',
-    paperUrl: 'https://www.jetir.org/view?paper=JETIR2406227',
-    certificateId: 'jetir' as const,
   },
 ];
 
