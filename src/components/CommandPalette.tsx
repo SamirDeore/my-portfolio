@@ -1,12 +1,14 @@
 import React, { useEffect } from 'react';
 import { Command } from 'cmdk';
 import { AnimatePresence, motion } from 'motion/react';
-import { Award, Copy, Download, ExternalLink, FileText, Search } from 'lucide-react';
+import { Award, Copy, Download, ExternalLink, FileText, Moon, Search, Sun } from 'lucide-react';
 import { CertificateAsset, NAV_ITEMS, PROFILE } from '../data/portfolio';
 
 interface CommandPaletteProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  theme: 'dark' | 'light';
+  onToggleTheme: () => void;
   onNavigate: (id: string) => void;
   onOpenCertificate: (id: CertificateAsset['id']) => void;
   onCopyEmail: () => void;
@@ -15,6 +17,8 @@ interface CommandPaletteProps {
 export const CommandPalette: React.FC<CommandPaletteProps> = ({
   open,
   onOpenChange,
+  theme,
+  onToggleTheme,
   onNavigate,
   onOpenCertificate,
   onCopyEmail,
@@ -44,29 +48,28 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.16 }}
+          transition={{ duration: 0.14 }}
           className="fixed inset-0 z-[130] flex items-start justify-center px-4 pt-[14vh]"
-          style={{
-            backgroundColor: 'rgba(5, 6, 9, 0.72)',
-            backdropFilter: 'blur(6px)',
-            WebkitBackdropFilter: 'blur(6px)',
-          }}
+          style={{ backgroundColor: 'var(--backdrop-overlay)' }}
           onClick={(e) => {
             if (e.target === e.currentTarget) onOpenChange(false);
           }}
           data-lenis-prevent
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0.97, y: -8 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.97, y: -8 }}
-            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className="w-full max-w-[560px]"
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+            className="w-full max-w-[540px]"
           >
             <Command label="Command Menu">
               <div className="relative">
-                <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-fg-muted" />
-                <Command.Input autoFocus placeholder="Jump to section, open resume or certificate…" />
+                <Search
+                  className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-fg-muted"
+                  strokeWidth={1.65}
+                />
+                <Command.Input autoFocus placeholder="Jump to section, switch theme, or open resume…" />
               </div>
 
               <Command.List>
@@ -89,11 +92,26 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
 
                 <Command.Group heading="Actions">
                   <Command.Item
+                    value="toggle switch theme dark light mode appearance"
+                    onSelect={() => run(onToggleTheme)}
+                  >
+                    <span className="inline-flex items-center gap-2.5">
+                      {theme === 'dark' ? (
+                        <Sun className="h-4 w-4" strokeWidth={1.65} />
+                      ) : (
+                        <Moon className="h-4 w-4" strokeWidth={1.65} />
+                      )}
+                      Switch to {theme === 'dark' ? 'Light' : 'Dark'} Theme
+                    </span>
+                    <span className="font-mono text-[10px] opacity-60">THEME</span>
+                  </Command.Item>
+
+                  <Command.Item
                     value="open view resume pdf cv"
                     onSelect={() => run(() => window.open(PROFILE.resumeUrl, '_blank', 'noopener,noreferrer'))}
                   >
                     <span className="inline-flex items-center gap-2.5">
-                      <FileText className="h-4 w-4" />
+                      <FileText className="h-4 w-4" strokeWidth={1.65} />
                       View Resume (PDF)
                     </span>
                     <span className="font-mono text-[10px] opacity-60">PDF</span>
@@ -113,7 +131,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                     }
                   >
                     <span className="inline-flex items-center gap-2.5">
-                      <Download className="h-4 w-4" />
+                      <Download className="h-4 w-4" strokeWidth={1.65} />
                       Download Resume (PDF)
                     </span>
                     <span className="font-mono text-[10px] opacity-60">DL</span>
@@ -124,7 +142,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                     onSelect={() => run(onCopyEmail)}
                   >
                     <span className="inline-flex items-center gap-2.5">
-                      <Copy className="h-4 w-4" />
+                      <Copy className="h-4 w-4" strokeWidth={1.65} />
                       Copy Email ({PROFILE.email})
                     </span>
                     <span className="font-mono text-[10px] opacity-60">COPY</span>
@@ -135,7 +153,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                     onSelect={() => run(() => window.open(PROFILE.linkedinUrl, '_blank', 'noopener,noreferrer'))}
                   >
                     <span className="inline-flex items-center gap-2.5">
-                      <ExternalLink className="h-4 w-4" />
+                      <ExternalLink className="h-4 w-4" strokeWidth={1.65} />
                       LinkedIn
                     </span>
                     <span className="font-mono text-[10px] opacity-60">EXT</span>
@@ -150,7 +168,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                     onSelect={() => run(() => onOpenCertificate('ejpt'))}
                   >
                     <span className="inline-flex items-center gap-2.5">
-                      <Award className="h-4 w-4" />
+                      <Award className="h-4 w-4" strokeWidth={1.65} />
                       View eJPT Certificate
                     </span>
                     <span className="font-mono text-[10px] opacity-60">CERT</span>
@@ -160,7 +178,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                     onSelect={() => run(() => onOpenCertificate('springer'))}
                   >
                     <span className="inline-flex items-center gap-2.5">
-                      <Award className="h-4 w-4" />
+                      <Award className="h-4 w-4" strokeWidth={1.65} />
                       View Springer Nature Certificate
                     </span>
                     <span className="font-mono text-[10px] opacity-60">CERT</span>

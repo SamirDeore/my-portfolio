@@ -3,53 +3,91 @@
 @tailwind utilities;
 
 /* ==========================================================================
-   Quiet Editorial Dark System
-   Calm contrast, clear hierarchy, open spacing, zero nested-card clutter.
+   Editorial Dual-Theme Design System (Dark & Light)
+   Neutral surfaces, single burnished-amber accent, hairline borders,
+   zero glassmorphism, zero gradients, zero glow effects.
    ========================================================================== */
 
 :root,
 [data-theme='dark'] {
-  --nav-height: 68px;
+  --nav-height: 64px;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
-  --bg: #0b0c0e;
-  --surface: rgba(16, 17, 21, 0.86);
-  --surface-strong: rgba(21, 22, 27, 0.96);
-  --surface-subtle: rgba(27, 29, 35, 0.72);
-  --nav-bg: rgba(11, 12, 14, 0.88);
-  --scrim: rgba(11, 12, 14, 0.62);
+  --bg: #0f1012;
+  --surface: #15171b;
+  --surface-strong: #181b20;
+  --surface-subtle: #1d2026;
+  --nav-bg: #0f1012;
 
-  --fg: #f3f2ee;
-  --fg-secondary: #c2bfb7;
-  --fg-muted: #8e8b84;
+  --fg: #f3f4f6;
+  --fg-secondary: #c2c6cd;
+  --fg-muted: #9fa5af;
 
-  --line: rgba(243, 242, 238, 0.09);
-  --line-strong: rgba(243, 242, 238, 0.17);
+  --line: rgba(243, 244, 246, 0.10);
+  --line-strong: rgba(243, 244, 246, 0.19);
 
-  /* Single restrained accent: warm burnished amber */
-  --accent: #dfa55d;
-  --accent-hover: #ecc084;
-  --accent-soft: rgba(223, 165, 93, 0.10);
-  --accent-border: rgba(223, 165, 93, 0.28);
-  --accent-glow: rgba(223, 165, 93, 0.095);
-  --accent-on: #140f08;
+  /* Single restrained accent */
+  --accent: #d99a4e;
+  --accent-hover: #e5ae69;
+  --accent-soft: rgba(217, 154, 78, 0.10);
+  --accent-border: rgba(217, 154, 78, 0.34);
+  --accent-on: #120f0b;
 
-  /* Quiet semantic statuses */
-  --ok-text: #8adba3;
-  --ok-bg: rgba(34, 197, 94, 0.10);
-  --ok-border: rgba(74, 222, 128, 0.26);
+  /* Quiet status dots & text (no neon pills) */
+  --ok-dot: #4ea873;
+  --ok-text: #7ec99b;
 
-  --warn-text: #f3cf6e;
-  --warn-bg: rgba(245, 158, 11, 0.10);
-  --warn-border: rgba(251, 191, 36, 0.26);
+  --warn-dot: #c9973e;
+  --warn-text: #e0b76a;
 
-  --crit-text: #f2a2a2;
-  --crit-bg: rgba(239, 68, 68, 0.10);
-  --crit-border: rgba(248, 113, 113, 0.26);
+  --crit-dot: #c86464;
+  --crit-text: #e28d8d;
 
-  --shadow-modal: 0 32px 88px -24px rgba(0, 0, 0, 0.86);
+  --shadow-modal: 0 24px 48px -20px rgba(0, 0, 0, 0.65);
+  --backdrop-overlay: rgba(8, 9, 11, 0.72);
+  --selection-bg: rgba(217, 154, 78, 0.28);
+  --selection-fg: #f9fafb;
 
   color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --bg: #f8f8f7;
+  --surface: #ffffff;
+  --surface-strong: #ffffff;
+  --surface-subtle: #f1f2f4;
+  --nav-bg: #f8f8f7;
+
+  --fg: #121417;
+  --fg-secondary: #343a43;
+  --fg-muted: #4b525c;
+
+  --line: rgba(18, 20, 23, 0.10);
+  --line-strong: rgba(18, 20, 23, 0.19);
+
+  /* Same hue family, darkened for AA+ contrast on light paper */
+  --accent: #9a5b13;
+  --accent-hover: #7d490f;
+  --accent-soft: rgba(154, 91, 19, 0.08);
+  --accent-border: rgba(154, 91, 19, 0.32);
+  --accent-on: #ffffff;
+
+  /* Quiet status dots & text */
+  --ok-dot: #1f7a49;
+  --ok-text: #166534;
+
+  --warn-dot: #a16207;
+  --warn-text: #854d0e;
+
+  --crit-dot: #b03a3a;
+  --crit-text: #991b1b;
+
+  --shadow-modal: 0 20px 44px -18px rgba(15, 18, 24, 0.22);
+  --backdrop-overlay: rgba(18, 20, 23, 0.45);
+  --selection-bg: rgba(154, 91, 19, 0.18);
+  --selection-fg: #121417;
+
+  color-scheme: light;
 }
 
 @layer base {
@@ -63,7 +101,7 @@
     background-color: var(--bg);
     color: var(--fg);
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-    line-height: 1.55;
+    line-height: 1.5;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
     overflow-x: clip;
@@ -100,32 +138,32 @@
     -webkit-appearance: none;
   }
 
-  /* High-contrast selection everywhere, including inside solid accent buttons */
+  /* High-contrast selection in both themes, including solid accent buttons */
   ::selection {
-    background-color: rgba(223, 165, 93, 0.30);
-    color: #fffaf0;
+    background-color: var(--selection-bg);
+    color: var(--selection-fg);
   }
 
   ::-moz-selection {
-    background-color: rgba(223, 165, 93, 0.30);
-    color: #fffaf0;
+    background-color: var(--selection-bg);
+    color: var(--selection-fg);
   }
 
   .bg-accent::selection,
   .bg-accent *::selection {
-    background-color: #140f08;
-    color: #f6d49b;
+    background-color: var(--accent-on);
+    color: var(--accent);
   }
 
   .bg-accent::-moz-selection,
   .bg-accent *::-moz-selection {
-    background-color: #140f08;
-    color: #f6d49b;
+    background-color: var(--accent-on);
+    color: var(--accent);
   }
 
   :focus-visible {
     outline: 2px solid var(--accent);
-    outline-offset: 3px;
+    outline-offset: 2px;
     border-radius: 4px;
   }
 }
@@ -148,99 +186,48 @@ html.lenis body {
   overflow: hidden;
 }
 
-/* ---------- Reading Scrim (calms background behind body text) ---------- */
-.reading-scrim {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-  background: radial-gradient(ellipse 62% 74% at 50% 45%, var(--scrim) 0%, transparent 82%);
+/* ---------- Quiet Status Labels (dot + text, zero bulky pills) ---------- */
+.status-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
 }
 
-/* ---------- Subtle Surface (only where real separation is earned) ---------- */
-.quiet-surface {
-  background-color: var(--surface);
-  border: 1px solid var(--line);
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  flex-shrink: 0;
 }
 
-@supports ((backdrop-filter: blur(10px)) or (-webkit-backdrop-filter: blur(10px))) {
-  .quiet-surface {
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-  }
-}
-
-/* ---------- Status Pills ---------- */
-.pill-completed {
+.status-completed {
   color: var(--ok-text);
-  background-color: var(--ok-bg);
-  border: 1px solid var(--ok-border);
+}
+.status-completed .status-dot {
+  background-color: var(--ok-dot);
 }
 
-.pill-preparing {
+.status-preparing {
   color: var(--warn-text);
-  background-color: var(--warn-bg);
-  border: 1px solid var(--warn-border);
+}
+.status-preparing .status-dot {
+  background-color: var(--warn-dot);
 }
 
-.pill-pending {
+.status-pending {
   color: var(--crit-text);
-  background-color: var(--crit-bg);
-  border: 1px solid var(--crit-border);
+}
+.status-pending .status-dot {
+  background-color: var(--crit-dot);
 }
 
-/* ---------- Dynamically Drifting Ambient Fragments ---------- */
-@keyframes driftA {
-  0% {
-    transform: translate3d(-16px, 16px, 0);
-    opacity: 0;
-  }
-  20% {
-    opacity: 1;
-  }
-  80% {
-    opacity: 1;
-  }
-  100% {
-    transform: translate3d(24px, -32px, 0);
-    opacity: 0;
-  }
-}
-
-@keyframes driftB {
-  0% {
-    transform: translate3d(20px, 20px, 0);
-    opacity: 0;
-  }
-  20% {
-    opacity: 1;
-  }
-  80% {
-    opacity: 1;
-  }
-  100% {
-    transform: translate3d(-20px, -28px, 0);
-    opacity: 0;
-  }
-}
-
-.ambient-drift-a {
-  animation: driftA var(--frag-dur, 26s) ease-in-out var(--frag-delay, 0s) infinite;
-  will-change: transform, opacity;
-}
-
-.ambient-drift-b {
-  animation: driftB var(--frag-dur, 28s) ease-in-out var(--frag-delay, 0s) infinite;
-  will-change: transform, opacity;
-}
-
+/* ---------- Reduced Motion ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .ambient-drift-a,
-  .ambient-drift-b {
-    animation: none;
-    opacity: 0.45 !important;
-  }
-
   *,
   *::before,
   *::after {
@@ -250,27 +237,20 @@ html.lenis body {
   }
 }
 
-/* ---------- cmdk Command Palette ---------- */
+/* ---------- cmdk Command Palette (solid flat surface, zero blur) ---------- */
 [cmdk-root] {
   width: 100%;
   max-width: 540px;
-  border-radius: 14px;
+  border-radius: 8px;
   overflow: hidden;
   background-color: var(--surface-strong);
   border: 1px solid var(--line-strong);
   box-shadow: var(--shadow-modal);
 }
 
-@supports ((backdrop-filter: blur(16px)) or (-webkit-backdrop-filter: blur(16px))) {
-  [cmdk-root] {
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-  }
-}
-
 [cmdk-input] {
   width: 100%;
-  padding: 16px 18px 16px 46px;
+  padding: 16px 16px 16px 44px;
   font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 0.9rem;
   color: var(--fg);
@@ -293,17 +273,18 @@ html.lenis body {
 }
 
 [cmdk-empty] {
-  padding: 28px 16px;
+  padding: 24px 16px;
   text-align: center;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   color: var(--fg-muted);
 }
 
 [cmdk-group-heading] {
-  padding: 8px 12px 6px;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
+  padding: 8px 12px 4px;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--fg-muted);
 }
@@ -314,8 +295,8 @@ html.lenis body {
   justify-content: space-between;
   gap: 12px;
   padding: 10px 12px;
-  border-radius: 8px;
-  font-size: 0.88rem;
+  border-radius: 6px;
+  font-size: 0.875rem;
   color: var(--fg-secondary);
   cursor: pointer;
   user-select: none;
@@ -350,7 +331,7 @@ html.lenis body {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--accent-border);
+  background: var(--fg-muted);
 }
 
 /* Skip link */
@@ -359,8 +340,8 @@ html.lenis body {
   left: -9999px;
   top: 0;
   z-index: 300;
-  padding: 10px 16px;
-  border-radius: 8px;
+  padding: 8px 16px;
+  border-radius: 6px;
   background: var(--accent);
   color: var(--accent-on);
   font-weight: 600;

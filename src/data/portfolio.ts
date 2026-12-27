@@ -176,7 +176,7 @@ export const CVE_DISCLOSURES: CveDisclosureEntry[] = [
 
 export const HERO_METRICS: Array<{ value: string; label: string; badge?: string; isDynamicExp?: boolean }> = [
   { value: '', label: 'Web, API & network penetration testing', isDynamicExp: true },
-  { value: '5', label: 'High-to-Critical CVE reports under review', badge: 'Pending' },
+  { value: '5 Vulnerability Reports', label: 'High-to-Critical reports under CVE review', badge: 'Pending' },
   { value: 'eJPT', label: 'INE Security certified penetration tester' },
   { value: '1', label: 'Springer Nature peer-reviewed publication' },
 ];
@@ -469,28 +469,3 @@ export const PUBLICATIONS = [
   },
 ];
 
-export interface AmbientFragment {
-  text: string;
-  x: string;
-  y: string;
-  dur: string;
-  delay: string;
-  dir: 'a' | 'b';
-}
-
-/* Strictly synthetic / resume-grounded red-team & security research fragments.
-   Gently drifting in the background; zero real targets or unpublished reports. */
-export const AMBIENT_FRAGMENTS: AmbientFragment[] = [
-  { text: 'OWASP Top 10 · Auth Bypass', x: '4%', y: '16%', dur: '24s', delay: '0s', dir: 'a' },
-  { text: 'MITRE ATT&CK · T1190', x: '72%', y: '14%', dur: '28s', delay: '-5s', dir: 'b' },
-  { text: 'Ghidra · Static Firmware', x: '8%', y: '38%', dur: '26s', delay: '-9s', dir: 'a' },
-  { text: 'SNMP · FTP · TFTP · Telnet · RPC', x: '68%', y: '34%', dur: '30s', delay: '-3s', dir: 'b' },
-  { text: 'nmap -sV -Pn 192.0.2.10', x: '18%', y: '62%', dur: '27s', delay: '-12s', dir: 'b' },
-  { text: 'Burp Suite · IDOR & SSRF', x: '74%', y: '58%', dur: '23s', delay: '-7s', dir: 'a' },
-  { text: 'AD · Pivoting · Lateral Movement', x: '5%', y: '80%', dur: '29s', delay: '-15s', dir: 'a' },
-  { text: 'CVSS · Triage & Remediation', x: '66%', y: '79%', dur: '25s', delay: '-11s', dir: 'b' },
-  { text: 'StegoScan · 32-bit LSB Header', x: '34%', y: '24%', dur: '31s', delay: '-18s', dir: 'b' },
-  { text: '0x7f 0x45 0x4c 0x46 · ELF', x: '44%', y: '70%', dur: '26s', delay: '-6s', dir: 'a' },
-  { text: 'Azure Sentinel · SIEM · KQL', x: '26%', y: '89%', dur: '24s', delay: '-14s', dir: 'b' },
-  { text: 'GET /api/v1/health · TLSv1.3', x: '54%', y: '48%', dur: '28s', delay: '-20s', dir: 'a' },
-];

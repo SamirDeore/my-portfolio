@@ -1,14 +1,11 @@
 import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { SplitText } from 'gsap/SplitText';
-import { useGSAP } from '@gsap/react';
 import Lenis from 'lenis';
 import { AnimatePresence, motion } from 'motion/react';
 import { Check } from 'lucide-react';
 
 import { CERTIFICATES, CertificateAsset, NAV_ITEMS, PROFILE } from './data/portfolio';
-import { CursorGlow } from './components/CursorGlow';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { CertificationsAndCves } from './components/CertificationsAndCves';
@@ -21,43 +18,86 @@ import { CertificateModal } from './components/CertificateModal';
 import { CommandPalette } from './components/CommandPalette';
 import { usePrefersReducedMotion } from './lib/hooks';
 
-gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
+gsap.registerPlugin(ScrollTrigger);
 
-// Lazy-load the Three.js / React Three Fiber 3D background chunk
+// Lazy-load the Three.js / React Three Fiber background chunk
 const LivingBackground = lazy(() => import('./components/LivingBackground'));
 
+type Theme = 'dark' | 'light';
+
+function getInitialTheme(): Theme {
+  if (typeof document !== 'undefined') {
+    const attr = document.documentElement.getAttribute('data-theme');
+    if (attr === 'light' || attr === 'dark') return attr;
+  }
+  return 'dark';
+}
+
 export function App() {
-  const appRef = useRef<HTMLDivElement>(null);
   const lenisRef = useRef<Lenis | null>(null);
   const reduced = usePrefersReducedMotion();
 
+  const [theme, setTheme] = useState<Theme>(getInitialTheme);
   const [activeSection, setActiveSection] = useState('about');
   const [scrollProgress, setScrollProgress] = useState(0);
   const [activeCert, setActiveCert] = useState<CertificateAsset | null>(null);
   const [commandOpen, setCommandOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
 
-  // Enforce dark mode cleanly
+  // Sync data-theme & colorScheme whenever theme changes
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', 'dark');
+    document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.style.colorScheme = theme;
+  }, [theme]);
+
+  // Listen to OS preference changes only if user hasn't explicitly chosen a theme
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-color-scheme: light)');
+    const onChange = (e: MediaQueryListEvent) => {
+      try {
+        if (!localStorage.getItem('theme')) {
+          setTheme(e.matches ? 'light' : 'dark');
+        }
+      } catch {
+        // ignore storage errors
+      }
+    };
+    if (typeof mq.addEventListener === 'function') {
+      mq.addEventListener('change', onChange);
+      return () => mq.removeEventListener('change', onChange);
+    }
+    return undefined;
   }, []);
 
-  // Lenis smooth scroll synced with GSAP ScrollTrigger
+  const handleToggleTheme = useCallback(() => {
+    setTheme((prev) => {
+      const next: Theme = prev === 'dark' ? 'light' : 'dark';
+      try {
+        localStorage.setItem('theme', next);
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+  }, []);
+
+  // Calm Lenis smooth scrolling synced with ScrollTrigger for timeline hairlines
   useEffect(() => {
     if (reduced) {
       const onScroll = () => {
         const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
         setScrollProgress(window.scrollY / max);
       };
+      onScroll();
       window.addEventListener('scroll', onScroll, { passive: true });
       return () => window.removeEventListener('scroll', onScroll);
     }
 
     const lenis = new Lenis({
-      duration: 1.08,
+      duration: 0.92,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      touchMultiplier: 1.2,
+      touchMultiplier: 1.15,
     });
     lenisRef.current = lenis;
 
@@ -81,50 +121,6 @@ export function App() {
     };
   }, [reduced]);
 
-  // GSAP SplitText heading reveals & gentle card scroll reveals
-  useGSAP(
-    () => {
-      if (reduced) return;
-
-      const splitInstances: SplitText[] = [];
-      document.querySelectorAll<HTMLElement>('.split-heading').forEach((el) => {
-        const split = new SplitText(el, { type: 'words', wordsClass: 'inline-block' });
-        splitInstances.push(split);
-        gsap.from(split.words, {
-          y: 22,
-          opacity: 0,
-          duration: 0.65,
-          stagger: 0.045,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: el,
-            start: 'top 86%',
-            once: true,
-          },
-        });
-      });
-
-      document.querySelectorAll<HTMLElement>('.reveal-card').forEach((el) => {
-        gsap.from(el, {
-          y: 24,
-          opacity: 0,
-          duration: 0.7,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: el,
-            start: 'top 88%',
-            once: true,
-          },
-        });
-      });
-
-      return () => {
-        splitInstances.forEach((s) => s.revert());
-      };
-    },
-    { scope: appRef, dependencies: [reduced] }
-  );
-
   // Active section highlight in navbar
   useEffect(() => {
     const ids = NAV_ITEMS.map((n) => n.id);
@@ -136,7 +132,7 @@ export function App() {
           }
         });
       },
-      { rootMargin: '-32% 0px -56% 0px', threshold: 0.01 }
+      { rootMargin: '-28% 0px -60% 0px', threshold: 0.01 }
     );
 
     ids.forEach((id) => {
@@ -185,22 +181,21 @@ export function App() {
   }, []);
 
   return (
-    <div ref={appRef} className="relative min-h-screen overflow-x-clip">
+    <div className="relative min-h-screen overflow-x-clip">
       <a href="#main" className="skip-link">
         Skip to main content
       </a>
 
-      {/* Continuous living 3D network & drifting red-team fragments */}
+      {/* Signature sparse packet network (right side of hero, faint margins below) */}
       <Suspense fallback={null}>
-        <LivingBackground />
+        <LivingBackground theme={theme} />
       </Suspense>
-
-      {/* Subtle page-wide orange/amber cursor shine */}
-      <CursorGlow />
 
       <Navbar
         activeSection={activeSection}
         scrollProgress={scrollProgress}
+        theme={theme}
+        onToggleTheme={handleToggleTheme}
         onNavigate={handleNavigate}
       />
 
@@ -219,28 +214,26 @@ export function App() {
       <CommandPalette
         open={commandOpen}
         onOpenChange={setCommandOpen}
+        theme={theme}
+        onToggleTheme={handleToggleTheme}
         onNavigate={handleNavigate}
         onOpenCertificate={handleOpenCertificate}
         onCopyEmail={handleCopyEmail}
       />
 
-      {/* Toast notification */}
+      {/* Toast notification (solid surface, zero blur) */}
       <AnimatePresence>
         {toast && (
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 12 }}
+            exit={{ opacity: 0, y: 6 }}
+            transition={{ duration: 0.16 }}
             role="status"
             aria-live="polite"
-            className="safe-bottom-toast fixed left-1/2 z-[140] inline-flex -translate-x-1/2 items-center gap-2 rounded-full border border-accent-border px-4 py-2 font-mono text-xs font-medium text-accent shadow-lg"
-            style={{
-              backgroundColor: 'var(--surface-strong)',
-              backdropFilter: 'blur(16px)',
-              WebkitBackdropFilter: 'blur(16px)',
-            }}
+            className="safe-bottom-toast fixed left-1/2 z-[140] inline-flex -translate-x-1/2 items-center gap-2 rounded-md border border-line-strong bg-surface-strong px-4 py-2 text-[0.8125rem] font-medium text-fg shadow-[var(--shadow-modal)]"
           >
-            <Check className="h-3.5 w-3.5" />
+            <Check className="h-3.5 w-3.5 text-accent" strokeWidth={1.75} />
             <span>{toast}</span>
           </motion.div>
         )}

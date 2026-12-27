@@ -63,72 +63,70 @@ export const ExperienceSection: React.FC = () => {
   );
 
   return (
-    <section id="experience" ref={sectionRef} className="relative py-16 sm:py-24">
-      <div className="mx-auto w-full max-w-[1060px] px-5 sm:px-8">
-        <div className="mb-12 max-w-[640px]">
-          <h2 className="split-heading mb-2.5 text-[clamp(1.65rem,2.6vw,2.1rem)] font-bold tracking-[-0.025em] text-fg">
+    <section id="experience" ref={sectionRef} className="relative py-16 lg:py-24">
+      <div className="mx-auto w-full max-w-[1152px] px-6 sm:px-8">
+        <div className="mb-10 max-w-[64ch]">
+          <h2 className="text-[clamp(1.5rem,2.2vw,1.875rem)] font-semibold leading-[1.2] tracking-[-0.025em] text-fg">
             Experience
           </h2>
-          <p className="text-[0.96rem] leading-relaxed text-fg-muted">
+          <p className="mt-2 text-[0.9375rem] leading-[1.6] text-fg-muted">
             Security research, offensive VAPT, firmware review, and SOC monitoring.
           </p>
         </div>
 
-        {/* Organisation 1: COE CNDS Lab, VJTI (single org with scroll-drawn vertical timeline) */}
-        <article className="border-t border-line pt-8 pb-12">
-          <header className="mb-9 flex flex-wrap items-baseline justify-between gap-3">
-            <div>
-              <h3 className="text-[1.28rem] font-bold tracking-[-0.018em] text-fg">{COE_LAB_ORG.name}</h3>
-              <p className="mt-0.5 text-[0.92rem] text-fg-muted">{COE_LAB_ORG.focus}</p>
-            </div>
-            <div className="flex flex-wrap items-baseline gap-3 text-[0.86rem]">
-              <span className="font-mono text-[0.8rem] text-accent">{COE_LAB_ORG.tenure}</span>
-              <span className="text-fg-muted">{COE_LAB_ORG.location}</span>
-            </div>
+        {/* Organisation 1: COE CNDS Lab, VJTI (editorial 4/8 split + clean timeline) */}
+        <article className="grid grid-cols-1 gap-8 border-t border-line pt-8 pb-12 lg:grid-cols-12">
+          <header className="lg:col-span-4 lg:sticky lg:top-24 lg:self-start">
+            <h3 className="text-[1.1875rem] font-semibold tracking-[-0.015em] text-fg">
+              {COE_LAB_ORG.name}
+            </h3>
+            <p className="mt-1 text-[0.875rem] text-fg-muted">{COE_LAB_ORG.focus}</p>
+            <p className="mt-3 font-mono text-[0.75rem] text-fg-secondary">{COE_LAB_ORG.tenure}</p>
+            <p className="mt-0.5 text-[0.8125rem] text-fg-muted">{COE_LAB_ORG.location}</p>
           </header>
 
-          <div ref={timelineWrapRef} className="relative pl-7 sm:pl-9">
-            <div aria-hidden="true" className="absolute bottom-2 left-[5px] top-2 w-[1.5px] bg-line-strong" />
+          <div ref={timelineWrapRef} className="relative pl-6 sm:pl-8 lg:col-span-8">
+            <div aria-hidden="true" className="absolute bottom-2 left-[4px] top-2 w-px bg-line-strong" />
             <div
               ref={timelineLineRef}
               aria-hidden="true"
-              className="absolute bottom-2 left-[5px] top-2 w-[1.5px] origin-top bg-accent"
+              className="absolute bottom-2 left-[4px] top-2 w-px origin-top bg-accent"
               style={reduced ? { transform: 'scaleY(1)' } : undefined}
             />
 
-            <div className="flex flex-col gap-9">
+            <div className="flex flex-col gap-10">
               {COE_LAB_ORG.roles.map((role, idx) => (
                 <div key={`${role.title}-${role.date}`} className="relative">
                   <span
                     aria-hidden="true"
-                    className={`absolute -left-7 sm:-left-9 top-[7px] h-[11px] w-[11px] rounded-full border-2 ${
+                    className={`absolute -left-6 top-[7px] h-[9px] w-[9px] rounded-full border sm:-left-8 ${
                       idx === 0
                         ? 'border-accent bg-accent'
-                        : 'border-accent-border bg-bg'
+                        : 'border-line-strong bg-bg'
                     }`}
                   />
-                  <div className="mb-2.5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                    <h4 className="text-[1.03rem] font-semibold tracking-tight text-fg">
+                  <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                    <h4 className="text-[1rem] font-semibold tracking-[-0.01em] text-fg">
                       {role.title}
                       {role.affiliation && (
-                        <span className="ml-1.5 text-[0.89rem] font-normal text-fg-muted">
+                        <span className="ml-1.5 text-[0.875rem] font-normal text-fg-muted">
                           {role.affiliation}
                         </span>
                       )}
                     </h4>
-                    <span className="font-mono text-[0.77rem] text-fg-muted whitespace-nowrap">
+                    <span className="whitespace-nowrap font-mono text-[0.75rem] text-fg-muted">
                       {role.date}
                     </span>
                   </div>
-                  <ul className="flex max-w-[74ch] flex-col gap-2">
+                  <ul className="mt-3 flex max-w-[65ch] flex-col gap-2">
                     {role.bullets.map((b, bIdx) => (
                       <li
                         key={bIdx}
-                        className="relative pl-4 text-[0.94rem] leading-[1.66] text-fg-secondary"
+                        className="relative pl-4 text-[0.9375rem] leading-[1.66] text-fg-secondary"
                       >
                         <span
                           aria-hidden="true"
-                          className="absolute left-0 top-[0.74em] h-[1.5px] w-[7px] bg-accent/80"
+                          className="absolute left-0 top-[0.76em] h-px w-[6px] bg-line-strong"
                         />
                         {renderBulletText(b.text, b.strong)}
                       </li>
@@ -140,35 +138,40 @@ export const ExperienceSection: React.FC = () => {
           </div>
         </article>
 
-        {/* Organisation 2: Titanium Technologies (distinct separate block) */}
-        <article className="quiet-surface reveal-card rounded-xl p-6 sm:p-8">
-          <header className="mb-4 flex flex-wrap items-baseline justify-between gap-3">
-            <div>
-              <h3 className="text-[1.2rem] font-bold tracking-[-0.018em] text-fg">
-                {TITANIUM_INTERNSHIP.org}
-              </h3>
-              <p className="mt-0.5 text-[0.92rem] text-fg-secondary">{TITANIUM_INTERNSHIP.role}</p>
-            </div>
-            <div className="flex flex-wrap items-baseline gap-3 text-[0.84rem]">
-              <span className="font-mono text-[0.79rem] text-accent">{TITANIUM_INTERNSHIP.tenure}</span>
-              <span className="text-fg-muted">{TITANIUM_INTERNSHIP.location}</span>
-            </div>
+        {/* Organisation 2: Titanium Technologies (distinct separate flat card) */}
+        <article className="grid grid-cols-1 gap-6 rounded-lg border border-line bg-surface p-6 sm:p-8 lg:grid-cols-12 lg:gap-8">
+          <header className="lg:col-span-4">
+            <p className="font-mono text-[0.72rem] uppercase tracking-[0.06em] text-fg-muted">
+              {TITANIUM_INTERNSHIP.badge}
+            </p>
+            <h3 className="mt-1 text-[1.125rem] font-semibold tracking-[-0.015em] text-fg">
+              {TITANIUM_INTERNSHIP.org}
+            </h3>
+            <p className="mt-2 font-mono text-[0.75rem] text-fg-secondary">
+              {TITANIUM_INTERNSHIP.tenure}
+            </p>
+            <p className="mt-0.5 text-[0.8125rem] text-fg-muted">{TITANIUM_INTERNSHIP.location}</p>
           </header>
 
-          <ul className="flex max-w-[74ch] flex-col gap-2">
-            {TITANIUM_INTERNSHIP.bullets.map((text, idx) => (
-              <li
-                key={idx}
-                className="relative pl-4 text-[0.94rem] leading-[1.66] text-fg-secondary"
-              >
-                <span
-                  aria-hidden="true"
-                  className="absolute left-0 top-[0.74em] h-[1.5px] w-[7px] bg-accent/80"
-                />
-                {text}
-              </li>
-            ))}
-          </ul>
+          <div className="lg:col-span-8">
+            <h4 className="text-[1rem] font-semibold tracking-[-0.01em] text-fg">
+              {TITANIUM_INTERNSHIP.role}
+            </h4>
+            <ul className="mt-3 flex max-w-[65ch] flex-col gap-2">
+              {TITANIUM_INTERNSHIP.bullets.map((text, idx) => (
+                <li
+                  key={idx}
+                  className="relative pl-4 text-[0.9375rem] leading-[1.66] text-fg-secondary"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="absolute left-0 top-[0.76em] h-px w-[6px] bg-line-strong"
+                  />
+                  {text}
+                </li>
+              ))}
+            </ul>
+          </div>
         </article>
       </div>
     </section>

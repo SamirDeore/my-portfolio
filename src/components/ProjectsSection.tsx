@@ -17,77 +17,81 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenCertific
   };
 
   return (
-    <section id="projects" className="relative py-16 sm:py-24">
-      <div className="mx-auto w-full max-w-[1060px] px-5 sm:px-8">
-        <div className="mb-12 max-w-[640px]">
-          <h2 className="split-heading mb-2.5 text-[clamp(1.65rem,2.6vw,2.1rem)] font-bold tracking-[-0.025em] text-fg">
+    <section id="projects" className="relative py-16 lg:py-24">
+      <div className="mx-auto w-full max-w-[1152px] px-6 sm:px-8">
+        <div className="mb-10 max-w-[64ch]">
+          <h2 className="text-[clamp(1.5rem,2.2vw,1.875rem)] font-semibold leading-[1.2] tracking-[-0.025em] text-fg">
             Projects
           </h2>
-          <p className="text-[0.96rem] leading-relaxed text-fg-muted">
+          <p className="mt-2 text-[0.9375rem] leading-[1.6] text-fg-muted">
             Selected security engineering and research work, most recent first. Expand any project for technical details.
           </p>
         </div>
 
-        <div className="flex flex-col divide-y divide-line border-t border-b border-line">
+        {/* Detailed case-study cards (the one place cards earn their keep) */}
+        <div className="flex flex-col gap-6">
           {PROJECTS.map((project) => {
             const isOpen = !!expanded[project.id];
             return (
               <article
                 key={project.id}
-                className={`reveal-card py-9 sm:py-11 ${
-                  project.featured ? 'bg-surface/40 -mx-4 px-4 sm:-mx-6 sm:px-6 rounded-xl' : ''
+                className={`rounded-lg border bg-surface p-6 sm:p-8 ${
+                  project.featured ? 'border-line-strong' : 'border-line'
                 }`}
               >
-                <div className="mb-3 flex flex-wrap items-center gap-2.5">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[0.75rem] text-fg-muted">
+                  <span>{project.index}</span>
                   {project.badges.map((badge) => (
-                    <span
-                      key={badge.label}
-                      className={`text-[0.76rem] font-medium ${
-                        badge.accent ? 'text-accent' : 'text-fg-muted'
-                      }`}
-                    >
-                      {badge.label}
-                    </span>
+                    <React.Fragment key={badge.label}>
+                      <span aria-hidden="true" className="text-line-strong">
+                        /
+                      </span>
+                      <span className={badge.accent ? 'text-accent' : 'text-fg-muted'}>
+                        {badge.label}
+                      </span>
+                    </React.Fragment>
                   ))}
                 </div>
 
                 <h3
-                  className={`mb-3 font-bold leading-[1.22] tracking-[-0.022em] text-fg ${
+                  className={`mt-3 font-semibold leading-[1.22] tracking-[-0.02em] text-fg ${
                     project.featured
-                      ? 'text-[clamp(1.4rem,2.6vw,1.8rem)]'
-                      : 'text-[clamp(1.18rem,2.1vw,1.42rem)]'
+                      ? 'text-[clamp(1.375rem,2.4vw,1.75rem)]'
+                      : 'text-[clamp(1.1875rem,2vw,1.375rem)]'
                   }`}
                 >
                   {project.title}
                 </h3>
 
-                <p className="mb-6 max-w-[72ch] text-[0.96rem] leading-[1.7] text-fg-secondary">
+                <p className="mt-3 max-w-[65ch] text-[0.9375rem] leading-[1.68] text-fg-secondary">
                   {project.summary}
                 </p>
 
-                {/* Open inline key metrics row (zero boxy sub-cards) */}
-                <dl className="mb-6 flex flex-wrap gap-x-8 gap-y-3">
+                {/* Aligned inline key metrics */}
+                <dl className="mt-6 grid grid-cols-2 gap-6 border-t border-line pt-6 sm:grid-cols-4">
                   {project.metrics.map((m) => (
                     <div key={m.label}>
-                      <dt className="text-[0.75rem] text-fg-muted">{m.label}</dt>
-                      <dd className="font-mono text-[0.98rem] font-semibold text-fg">{m.value}</dd>
+                      <dt className="text-[0.78rem] leading-snug text-fg-muted">{m.label}</dt>
+                      <dd className="mt-1 text-[1.0625rem] font-semibold tracking-[-0.015em] text-fg tabular-nums">
+                        {m.value}
+                      </dd>
                     </div>
                   ))}
                 </dl>
 
-                {/* Quiet inline tech tags */}
-                <p className="mb-6 font-mono text-[0.78rem] leading-relaxed text-fg-muted">
+                {/* Tech stack in clean sans (monospace kept strictly for labels & dates) */}
+                <p className="mt-6 text-[0.875rem] leading-[1.6] text-fg-muted">
                   {project.tags.join('  ·  ')}
                 </p>
 
-                {/* Clear action links */}
-                <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-[0.88rem] font-medium">
+                {/* Aligned action row */}
+                <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-5 text-[0.875rem] font-medium">
                   <button
                     type="button"
                     aria-expanded={isOpen}
                     aria-controls={`details-${project.id}`}
                     onClick={() => toggle(project.id)}
-                    className={`inline-flex items-center gap-1.5 transition-colors ${
+                    className={`inline-flex h-9 items-center gap-1.5 transition-colors ${
                       project.featured
                         ? 'text-accent hover:text-accent-hover'
                         : 'text-fg hover:text-accent'
@@ -96,6 +100,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenCertific
                     <span>{isOpen ? project.expandOpenLabel : project.expandClosedLabel}</span>
                     <ChevronDown
                       className={`h-4 w-4 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
+                      strokeWidth={1.65}
                     />
                   </button>
 
@@ -104,10 +109,10 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenCertific
                       href={project.paperUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-fg-secondary transition-colors hover:text-fg"
+                      className="inline-flex h-9 items-center gap-1.5 text-fg-secondary transition-colors hover:text-fg"
                     >
                       <span>{project.paperLabel}</span>
-                      <ExternalLink className="h-3.5 w-3.5" />
+                      <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.65} />
                     </a>
                   )}
 
@@ -115,15 +120,15 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenCertific
                     <button
                       type="button"
                       onClick={() => onOpenCertificate(project.certificateId!)}
-                      className="inline-flex items-center gap-1.5 text-fg-secondary transition-colors hover:text-accent"
+                      className="inline-flex h-9 items-center gap-1.5 text-fg-secondary transition-colors hover:text-accent"
                     >
-                      <Award className="h-3.5 w-3.5" />
+                      <Award className="h-4 w-4" strokeWidth={1.65} />
                       <span>View Certificate</span>
                     </button>
                   )}
                 </div>
 
-                {/* Expandable Details (clean open layout, zero nested cards) */}
+                {/* Expandable case-study breakdown (flat hairline grid, zero nested cards) */}
                 <AnimatePresence initial={false}>
                   {isOpen && (
                     <motion.div
@@ -131,21 +136,25 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenCertific
                       initial={reduced ? { opacity: 1 } : { height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={reduced ? { opacity: 0 } : { height: 0, opacity: 0 }}
-                      transition={{ duration: reduced ? 0 : 0.3, ease: [0.22, 1, 0.36, 1] }}
+                      transition={{ duration: reduced ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }}
                       className="overflow-hidden"
                     >
-                      <div className="mt-8 flex flex-col gap-8 border-t border-line pt-7">
+                      <div className="mt-6 flex flex-col gap-8 border-t border-line pt-6">
                         {project.modules && (
                           <div>
-                            <h4 className="mb-4 text-[0.82rem] font-semibold uppercase tracking-[0.06em] text-accent">
+                            <h4 className="mb-4 font-mono text-[0.75rem] font-medium uppercase tracking-[0.06em] text-fg-muted">
                               Five Deterministic Analysis Modules
                             </h4>
                             <div className="grid grid-cols-1 gap-x-8 gap-y-6 md:grid-cols-2">
                               {project.modules.map((mod) => (
-                                <div key={mod.num} className="border-t border-line pt-3.5">
-                                  <span className="font-mono text-[0.69rem] text-fg-muted">{mod.num}</span>
-                                  <h5 className="my-1 text-[0.95rem] font-semibold text-fg">{mod.title}</h5>
-                                  <p className="text-[0.87rem] leading-[1.62] text-fg-secondary">{mod.desc}</p>
+                                <div key={mod.num} className="border-t border-line pt-4">
+                                  <span className="font-mono text-[0.72rem] text-fg-muted">{mod.num}</span>
+                                  <h5 className="mt-1 text-[0.9375rem] font-semibold text-fg">
+                                    {mod.title}
+                                  </h5>
+                                  <p className="mt-1.5 max-w-[65ch] text-[0.875rem] leading-[1.64] text-fg-secondary">
+                                    {mod.desc}
+                                  </p>
                                 </div>
                               ))}
                             </div>
@@ -154,18 +163,18 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenCertific
 
                         {project.highlights && (
                           <div>
-                            <h4 className="mb-3 text-[0.82rem] font-semibold uppercase tracking-[0.06em] text-accent">
+                            <h4 className="mb-3 font-mono text-[0.75rem] font-medium uppercase tracking-[0.06em] text-fg-muted">
                               Key Highlights
                             </h4>
-                            <ul className="flex max-w-[72ch] flex-col gap-2">
+                            <ul className="flex max-w-[65ch] flex-col gap-2">
                               {project.highlights.map((h, i) => (
                                 <li
                                   key={i}
-                                  className="relative pl-4 text-[0.92rem] leading-[1.64] text-fg-secondary"
+                                  className="relative pl-4 text-[0.9375rem] leading-[1.66] text-fg-secondary"
                                 >
                                   <span
                                     aria-hidden="true"
-                                    className="absolute left-0 top-[0.72em] h-[1.5px] w-[7px] bg-accent/80"
+                                    className="absolute left-0 top-[0.76em] h-px w-[6px] bg-line-strong"
                                   />
                                   {h.prefix}
                                   {h.strong && <strong className="font-semibold text-fg">{h.strong}</strong>}
@@ -178,15 +187,17 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenCertific
 
                         {project.workflow && (
                           <div>
-                            <h4 className="mb-4 text-[0.82rem] font-semibold uppercase tracking-[0.06em] text-accent">
+                            <h4 className="mb-4 font-mono text-[0.75rem] font-medium uppercase tracking-[0.06em] text-fg-muted">
                               {project.id === 'stegoscan' ? 'Processing Workflow' : 'Architecture Workflow'}
                             </h4>
-                            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
+                            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5">
                               {project.workflow.map((step) => (
                                 <div key={step.num} className="border-t border-line pt-3">
-                                  <span className="font-mono text-[0.7rem] text-accent">{step.num}</span>
-                                  <p className="my-1 text-[0.88rem] font-semibold text-fg">{step.title}</p>
-                                  <p className="text-[0.81rem] leading-snug text-fg-secondary">{step.desc}</p>
+                                  <span className="font-mono text-[0.72rem] text-accent">{step.num}</span>
+                                  <p className="mt-1 text-[0.875rem] font-semibold text-fg">{step.title}</p>
+                                  <p className="mt-1 text-[0.8125rem] leading-[1.55] text-fg-secondary">
+                                    {step.desc}
+                                  </p>
                                 </div>
                               ))}
                             </div>
@@ -198,7 +209,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenCertific
                             {project.notes.map((n) => (
                               <div
                                 key={n.label}
-                                className="max-w-[66ch] text-[0.88rem] leading-[1.66] text-fg-secondary"
+                                className="max-w-[65ch] border-t border-line pt-4 text-[0.875rem] leading-[1.65] text-fg-secondary"
                               >
                                 <strong className="font-semibold text-fg">{n.label}: </strong>
                                 {n.body}
@@ -209,14 +220,14 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenCertific
 
                         {project.meta && project.meta.length > 0 && (
                           <div>
-                            <h4 className="mb-3 text-[0.82rem] font-semibold uppercase tracking-[0.06em] text-accent">
+                            <h4 className="mb-3 font-mono text-[0.75rem] font-medium uppercase tracking-[0.06em] text-fg-muted">
                               {project.metaTitle || 'Details'}
                             </h4>
                             <dl className="grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2">
                               {project.meta.map((kv) => (
-                                <div key={kv.key} className="border-t border-line pt-2.5">
-                                  <dt className="text-[0.72rem] text-fg-muted">{kv.key}</dt>
-                                  <dd className="mt-0.5 text-[0.88rem] font-medium text-fg">{kv.value}</dd>
+                                <div key={kv.key} className="border-t border-line pt-3">
+                                  <dt className="text-[0.78rem] text-fg-muted">{kv.key}</dt>
+                                  <dd className="mt-0.5 text-[0.875rem] font-medium text-fg">{kv.value}</dd>
                                 </div>
                               ))}
                             </dl>

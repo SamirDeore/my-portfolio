@@ -41,69 +41,75 @@ export const CredentialsSection: React.FC<CredentialsSectionProps> = ({ onOpenCe
   );
 
   return (
-    <section id="credentials" ref={sectionRef} className="relative py-16 sm:py-24">
-      <div className="mx-auto w-full max-w-[1060px] px-5 sm:px-8">
-        <div className="grid grid-cols-1 gap-14 lg:grid-cols-2 lg:gap-16">
-          {/* LEFT: Education Timeline (B.Tech -> Diploma, scroll-drawn line) */}
-          <div className="reveal-card">
-            <h2 className="split-heading mb-2.5 text-[clamp(1.65rem,2.6vw,2rem)] font-bold tracking-[-0.025em] text-fg">
-              Education
-            </h2>
-            <p className="mb-8 text-[0.94rem] text-fg-muted">
-              Academic foundation in cybersecurity and computer engineering.
-            </p>
+    <section id="credentials" ref={sectionRef} className="relative py-16 lg:py-24">
+      <div className="mx-auto w-full max-w-[1152px] px-6 sm:px-8">
+        <div className="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-12">
+          {/* LEFT: Education Timeline (B.Tech -> Diploma) */}
+          <div className="lg:col-span-6">
+            <div className="mb-6 lg:min-h-[72px]">
+              <h2 className="text-[clamp(1.5rem,2.2vw,1.875rem)] font-semibold leading-[1.2] tracking-[-0.025em] text-fg">
+                Education
+              </h2>
+              <p className="mt-2 text-[0.9375rem] leading-[1.6] text-fg-muted">
+                Academic foundation in cybersecurity and computer engineering.
+              </p>
+            </div>
 
-            <div ref={timelineWrapRef} className="relative pl-7 sm:pl-8">
-              <div aria-hidden="true" className="absolute bottom-2 left-[5px] top-2 w-[1.5px] bg-line-strong" />
-              <div
-                ref={timelineLineRef}
-                aria-hidden="true"
-                className="absolute bottom-2 left-[5px] top-2 w-[1.5px] origin-top bg-accent"
-                style={reduced ? { transform: 'scaleY(1)' } : undefined}
-              />
+            <div className="border-t border-line pt-6">
+              <div ref={timelineWrapRef} className="relative pl-6 sm:pl-8">
+                <div aria-hidden="true" className="absolute bottom-2 left-[4px] top-2 w-px bg-line-strong" />
+                <div
+                  ref={timelineLineRef}
+                  aria-hidden="true"
+                  className="absolute bottom-2 left-[4px] top-2 w-px origin-top bg-accent"
+                  style={reduced ? { transform: 'scaleY(1)' } : undefined}
+                />
 
-              <div className="flex flex-col gap-8">
-                {EDUCATION.map((edu, idx) => (
-                  <div key={edu.degree} className="relative">
-                    <span
-                      aria-hidden="true"
-                      className={`absolute -left-7 sm:-left-8 top-[7px] h-[11px] w-[11px] rounded-full border-2 ${
-                        idx === 0 ? 'border-accent bg-accent' : 'border-accent-border bg-bg'
-                      }`}
-                    />
-                    <h3 className="text-[1.06rem] font-semibold leading-snug text-fg">
-                      {edu.degree}
-                    </h3>
-                    <p className="mt-0.5 text-[0.92rem] text-fg-secondary">{edu.institution}</p>
-                    <p className="mt-1 font-mono text-[0.77rem] text-fg-muted">
-                      {edu.period}
-                      {edu.location ? `  ·  ${edu.location}` : ''}
-                    </p>
-                  </div>
-                ))}
+                <div className="flex flex-col gap-8">
+                  {EDUCATION.map((edu, idx) => (
+                    <div key={edu.degree} className="relative">
+                      <span
+                        aria-hidden="true"
+                        className={`absolute -left-6 top-[7px] h-[9px] w-[9px] rounded-full border sm:-left-8 ${
+                          idx === 0 ? 'border-accent bg-accent' : 'border-line-strong bg-bg'
+                        }`}
+                      />
+                      <h3 className="text-[1rem] font-semibold leading-snug tracking-[-0.01em] text-fg">
+                        {edu.degree}
+                      </h3>
+                      <p className="mt-1 text-[0.9375rem] text-fg-secondary">{edu.institution}</p>
+                      <p className="mt-1 font-mono text-[0.75rem] text-fg-muted">
+                        {edu.period}
+                        {edu.location ? `  ·  ${edu.location}` : ''}
+                      </p>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
 
-          {/* RIGHT: Publication (Springer Nature only) */}
-          <div className="reveal-card">
-            <h2 className="split-heading mb-2.5 text-[clamp(1.65rem,2.6vw,2rem)] font-bold tracking-[-0.025em] text-fg">
-              Publication
-            </h2>
-            <p className="mb-8 text-[0.94rem] text-fg-muted">
-              Peer-reviewed conference research.
-            </p>
+          {/* RIGHT: Publication */}
+          <div className="lg:col-span-6">
+            <div className="mb-6 lg:min-h-[72px]">
+              <h2 className="text-[clamp(1.5rem,2.2vw,1.875rem)] font-semibold leading-[1.2] tracking-[-0.025em] text-fg">
+                Publication
+              </h2>
+              <p className="mt-2 text-[0.9375rem] leading-[1.6] text-fg-muted">
+                Peer-reviewed conference research.
+              </p>
+            </div>
 
-            <div className="border-t border-b border-line py-6">
+            <div className="border-b border-t border-line py-6">
               {PUBLICATIONS.map((pub) => (
                 <div key={pub.title}>
-                  <h3 className="mb-1.5 text-[1.06rem] font-semibold leading-snug text-fg">
+                  <h3 className="text-[1rem] font-semibold leading-snug tracking-[-0.01em] text-fg">
                     {pub.title}
                   </h3>
-                  <p className="mb-4 text-[0.89rem] leading-relaxed text-fg-secondary">
+                  <p className="mt-2 max-w-[58ch] text-[0.9375rem] leading-[1.64] text-fg-secondary">
                     {pub.meta}
                   </p>
-                  <div className="flex flex-wrap items-center gap-5 text-[0.85rem] font-medium">
+                  <div className="mt-5 flex flex-wrap items-center gap-6 text-[0.875rem] font-medium">
                     <a
                       href={pub.paperUrl}
                       target="_blank"
@@ -111,14 +117,14 @@ export const CredentialsSection: React.FC<CredentialsSectionProps> = ({ onOpenCe
                       className="inline-flex items-center gap-1.5 text-accent transition-colors hover:text-accent-hover"
                     >
                       <span>Read Paper</span>
-                      <ExternalLink className="h-3.5 w-3.5" />
+                      <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.65} />
                     </a>
                     <button
                       type="button"
                       onClick={() => onOpenCertificate(pub.certificateId)}
                       className="inline-flex items-center gap-1.5 text-fg-secondary transition-colors hover:text-fg"
                     >
-                      <Award className="h-3.5 w-3.5" />
+                      <Award className="h-4 w-4" strokeWidth={1.65} />
                       <span>View Certificate</span>
                     </button>
                   </div>

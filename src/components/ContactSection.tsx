@@ -29,36 +29,40 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onNavigate }) =>
 
   return (
     <>
-      <section id="contact" className="relative pt-16 pb-20 sm:pt-24 sm:pb-28">
-        <div className="mx-auto w-full max-w-[1060px] px-5 sm:px-8">
-          <div className="grid grid-cols-1 gap-12 border-t border-line pt-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
-            <div className="reveal-card">
-              <h2 className="split-heading mb-4 text-[clamp(1.65rem,2.6vw,2.1rem)] font-bold tracking-[-0.025em] text-fg">
+      <section id="contact" className="relative pt-16 pb-20 lg:pt-24 lg:pb-24">
+        <div className="mx-auto w-full max-w-[1152px] px-6 sm:px-8">
+          <div className="grid grid-cols-1 gap-12 border-t border-line pt-12 lg:grid-cols-12">
+            <div className="lg:col-span-6">
+              <h2 className="text-[clamp(1.5rem,2.2vw,1.875rem)] font-semibold leading-[1.2] tracking-[-0.025em] text-fg">
                 Get in Touch
               </h2>
-              <p className="mb-3.5 max-w-[54ch] text-[0.98rem] leading-[1.72] text-fg-secondary">
+              <p className="mt-4 max-w-[58ch] text-[0.9375rem] leading-[1.7] text-fg-secondary">
                 As a Red Team Analyst, I’m always open to new opportunities, meaningful collaborations, technical discussions, and connecting with professionals across the cybersecurity landscape.
               </p>
-              <p className="max-w-[54ch] text-[0.98rem] leading-[1.72] text-fg-secondary">
+              <p className="mt-4 max-w-[58ch] text-[0.9375rem] leading-[1.7] text-fg-secondary">
                 Whether you&apos;re a recruiter, security professional, researcher, or simply looking to network, feel free to reach out via email, LinkedIn, or phone.
               </p>
             </div>
 
-            <div className="reveal-card flex flex-col divide-y divide-line border-t border-b border-line">
-              <div className="flex items-center justify-between gap-3 py-3.5">
+            <div className="flex flex-col divide-y divide-line border-b border-t border-line lg:col-span-6">
+              <div className="flex min-h-[52px] items-center justify-between gap-4 py-2">
                 <a
                   href={`mailto:${PROFILE.email}`}
-                  className="inline-flex min-w-0 items-center gap-3 text-[0.93rem] font-medium text-fg transition-colors hover:text-accent"
+                  className="inline-flex min-w-0 items-center gap-3 text-[0.9375rem] font-medium text-fg transition-colors hover:text-accent"
                 >
-                  <Mail className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                  <Mail className="h-4 w-4 shrink-0 text-fg-muted" strokeWidth={1.65} aria-hidden="true" />
                   <span className="truncate">{PROFILE.email}</span>
                 </a>
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="inline-flex shrink-0 items-center gap-1.5 text-[0.78rem] font-medium text-fg-muted transition-colors hover:text-accent"
+                  className="inline-flex shrink-0 items-center gap-1.5 text-[0.8125rem] font-medium text-fg-muted transition-colors hover:text-fg"
                 >
-                  {copied ? <Check className="h-3.5 w-3.5 text-accent" /> : <Copy className="h-3.5 w-3.5" />}
+                  {copied ? (
+                    <Check className="h-3.5 w-3.5 text-accent" strokeWidth={1.75} />
+                  ) : (
+                    <Copy className="h-3.5 w-3.5" strokeWidth={1.65} />
+                  )}
                   <span>{copied ? 'Copied' : 'Copy'}</span>
                 </button>
               </div>
@@ -67,42 +71,42 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onNavigate }) =>
                 href={PROFILE.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 py-3.5 text-[0.93rem] font-medium text-fg transition-colors hover:text-accent"
+                className="inline-flex min-h-[52px] items-center gap-3 py-2 text-[0.9375rem] font-medium text-fg transition-colors hover:text-accent"
               >
-                <Linkedin className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                <Linkedin className="h-4 w-4 shrink-0 text-fg-muted" strokeWidth={1.65} aria-hidden="true" />
                 <span>{PROFILE.linkedinLabel}</span>
               </a>
 
               <a
                 href={PROFILE.phoneHref}
-                className="inline-flex items-center gap-3 py-3.5 text-[0.93rem] font-medium text-fg transition-colors hover:text-accent"
+                className="inline-flex min-h-[52px] items-center gap-3 py-2 text-[0.9375rem] font-medium text-fg transition-colors hover:text-accent"
               >
-                <Phone className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                <Phone className="h-4 w-4 shrink-0 text-fg-muted" strokeWidth={1.65} aria-hidden="true" />
                 <span>{PROFILE.phone}</span>
               </a>
 
-              <div className="flex items-center justify-between gap-3 py-3.5">
+              <div className="flex min-h-[52px] items-center justify-between gap-4 py-2">
                 <a
                   href={PROFILE.resumeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-w-0 items-center gap-3 text-[0.93rem] font-medium text-fg transition-colors hover:text-accent"
+                  className="inline-flex min-w-0 items-center gap-3 text-[0.9375rem] font-medium text-fg transition-colors hover:text-accent"
                 >
-                  <FileText className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                  <FileText className="h-4 w-4 shrink-0 text-fg-muted" strokeWidth={1.65} aria-hidden="true" />
                   <span className="truncate">Samiran_Resume.pdf</span>
                 </a>
                 <a
                   href={PROFILE.resumeUrl}
                   download={PROFILE.resumeDownloadName}
-                  className="inline-flex shrink-0 items-center gap-1.5 text-[0.78rem] font-medium text-fg-muted transition-colors hover:text-accent"
+                  className="inline-flex shrink-0 items-center gap-1.5 text-[0.8125rem] font-medium text-fg-muted transition-colors hover:text-fg"
                 >
-                  <Download className="h-3.5 w-3.5" />
+                  <Download className="h-3.5 w-3.5" strokeWidth={1.65} />
                   <span>Download</span>
                 </a>
               </div>
 
-              <div className="inline-flex items-center gap-3 py-3.5 text-[0.93rem] text-fg-secondary">
-                <MapPin className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+              <div className="inline-flex min-h-[52px] items-center gap-3 py-2 text-[0.9375rem] text-fg-secondary">
+                <MapPin className="h-4 w-4 shrink-0 text-fg-muted" strokeWidth={1.65} aria-hidden="true" />
                 <span>{PROFILE.location}</span>
               </div>
             </div>
@@ -110,17 +114,17 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onNavigate }) =>
         </div>
       </section>
 
-      <footer className="safe-pb-footer relative z-10 border-t border-line pt-7 text-[0.83rem] text-fg-muted">
-        <div className="mx-auto flex w-full max-w-[1060px] flex-wrap items-center justify-between gap-3 px-5 sm:px-8">
+      <footer className="safe-pb-footer relative z-10 border-t border-line pt-8 text-[0.8125rem] text-fg-muted">
+        <div className="mx-auto flex w-full max-w-[1152px] flex-wrap items-center justify-between gap-4 px-6 sm:px-8">
           <span>&copy; 2026 {PROFILE.name}</span>
-          <div className="flex items-center gap-5">
+          <div className="flex flex-wrap items-center gap-6">
             <a
               href="#about"
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('about');
               }}
-              className="transition-colors hover:text-accent"
+              className="transition-colors hover:text-fg"
             >
               Back to top
             </a>
@@ -128,18 +132,18 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onNavigate }) =>
               href={PROFILE.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-colors hover:text-accent"
+              className="transition-colors hover:text-fg"
             >
               Resume
             </a>
-            <a href={`mailto:${PROFILE.email}`} className="transition-colors hover:text-accent">
+            <a href={`mailto:${PROFILE.email}`} className="transition-colors hover:text-fg">
               Email
             </a>
             <a
               href={PROFILE.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-colors hover:text-accent"
+              className="transition-colors hover:text-fg"
             >
               {PROFILE.linkedinLabel}
             </a>

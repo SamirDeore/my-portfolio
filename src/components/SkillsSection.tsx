@@ -3,25 +3,28 @@ import { SKILL_GROUPS } from '../data/portfolio';
 
 export const SkillsSection: React.FC = () => {
   return (
-    <section id="skills" className="relative py-16 sm:py-24">
-      <div className="mx-auto w-full max-w-[1060px] px-5 sm:px-8">
-        <div className="mb-12 max-w-[640px]">
-          <h2 className="split-heading mb-2.5 text-[clamp(1.65rem,2.6vw,2.1rem)] font-bold tracking-[-0.025em] text-fg">
+    <section id="skills" className="relative py-16 lg:py-24">
+      <div className="mx-auto w-full max-w-[1152px] px-6 sm:px-8">
+        <div className="mb-10 max-w-[64ch]">
+          <h2 className="text-[clamp(1.5rem,2.2vw,1.875rem)] font-semibold leading-[1.2] tracking-[-0.025em] text-fg">
             Technical Skills
           </h2>
-          <p className="text-[0.96rem] leading-relaxed text-fg-muted">
+          <p className="mt-2 text-[0.9375rem] leading-[1.6] text-fg-muted">
             Core offensive, defensive, protocol-level, and engineering capabilities.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-y-0 divide-y divide-line border-t border-b border-line">
+        {/* Compact grouped list on the 12-column grid */}
+        <div className="divide-y divide-line border-b border-t border-line">
           {SKILL_GROUPS.map((group) => (
             <div
               key={group.category}
-              className="reveal-card grid grid-cols-1 gap-3 py-6 md:grid-cols-[240px_1fr] md:gap-10"
+              className="grid grid-cols-1 gap-2 py-5 md:grid-cols-12 md:gap-8"
             >
-              <h3 className="text-[0.94rem] font-semibold text-fg">{group.category}</h3>
-              <p className="text-[0.92rem] leading-[1.75] text-fg-secondary">
+              <h3 className="text-[0.9375rem] font-semibold text-fg md:col-span-4 lg:col-span-3">
+                {group.category}
+              </h3>
+              <p className="max-w-[70ch] text-[0.9375rem] leading-[1.7] text-fg-secondary md:col-span-8 lg:col-span-9">
                 {group.items.join('  ·  ')}
               </p>
             </div>
